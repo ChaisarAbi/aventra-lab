@@ -1,0 +1,40 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+
+  - job_name: 'homelab-node'
+    static_configs:
+      - targets: ['lab-node-exporter:9100']
+        labels:
+          server: 'aventra-lab'
+          location: 'home'
+
+  - job_name: 'homelab-cadvisor'
+    static_configs:
+      - targets: ['lab-cadvisor:8080']
+        labels:
+          server: 'aventra-lab'
+          location: 'home'
+
+  - job_name: 'orangevps-node'
+    static_configs:
+      - targets: ['100.91.211.8:9100']
+        labels:
+          server: 'aventra-vps'
+          location: 'orangevps'
+
+  - job_name: 'orangevps-cadvisor'
+    static_configs:
+      - targets: ['100.91.211.8:8081']
+        labels:
+          server: 'aventra-vps'
+          location: 'orangevps'
+
+  - job_name: 'orangevps-prometheus'
+    static_configs:
+      - targets: ['100.91.211.8:9090']
+        labels:
+          server: 'aventra-vps'
+          location: 'orangevps'
